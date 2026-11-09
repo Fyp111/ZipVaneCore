@@ -1,0 +1,4 @@
+module CUnrar {
+    header "unrar_bridge.h"
+    export *
+}
