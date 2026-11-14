@@ -9,7 +9,7 @@ final class ExportRaceTests: XCTestCase {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
-        let source = root.appendingPathComponent("ZipVane/Resources/解压专家压缩示例.zip")
+        let source = root.appendingPathComponent("ZipVane/Resources/解压缩示例.zip")
         let copy = FileManager.default.temporaryDirectory
             .appendingPathComponent("race-\(UUID().uuidString).zip")
         try FileManager.default.copyItem(at: source, to: copy)
