@@ -44,13 +44,16 @@ enum Inflater {
                 while true {
                     var status: compression_status = COMPRESSION_STATUS_OK
                     var produced = 0
+                    var piece: Data?
                     output.withUnsafeMutableBytes { out in
                         stream.dst_ptr = out.bindMemory(to: UInt8.self).baseAddress!
                         stream.dst_size = out.count
                         status = compression_stream_process(&stream, 0)
                         produced = out.count - stream.dst_size
+                        // 直接按指针拷贝一次；用数组切片再转 Data 会多一次分配。
+                        if produced > 0 { piece = Data(bytes: out.baseAddress!, count: produced) }
                     }
-                    if produced > 0 { try sink(Data(output[0..<produced])) }
+                    if let piece { try sink(piece) }
                     if status == COMPRESSION_STATUS_ERROR {
                         throw ArchiveError.corruptArchive(reason: L10n.tr("DEFLATE 数据无效"))
                     }
@@ -70,13 +73,15 @@ enum Inflater {
         while true {
             var status: compression_status = COMPRESSION_STATUS_OK
             var produced = 0
+            var piece: Data?
             output.withUnsafeMutableBytes { out in
                 stream.dst_ptr = out.bindMemory(to: UInt8.self).baseAddress!
                 stream.dst_size = out.count
                 status = compression_stream_process(&stream, Int32(COMPRESSION_STREAM_FINALIZE.rawValue))
                 produced = out.count - stream.dst_size
+                if produced > 0 { piece = Data(bytes: out.baseAddress!, count: produced) }
             }
-            if produced > 0 { try sink(Data(output[0..<produced])) }
+            if let piece { try sink(piece) }
             if status == COMPRESSION_STATUS_ERROR {
                 throw ArchiveError.corruptArchive(reason: L10n.tr("DEFLATE 数据不完整"))
             }
