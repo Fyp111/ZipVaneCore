@@ -1,5 +1,7 @@
 # ZipVaneCore
 
+[![CI](https://github.com/Fyp111/ZipVaneCore/actions/workflows/ci.yml/badge.svg)](https://github.com/Fyp111/ZipVaneCore/actions/workflows/ci.yml)
+
 ZipVane 的归档引擎与文件类型基础包。提供压缩、解压、加密 ZIP、文件类型嗅探和格式化能力。
 
 ## 定位（先看这里）
