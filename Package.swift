@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         // 多语言运行时：错误文案与格式/选项描述走 L10n 表（纯 Swift，零第三方）。
-        .package(url: "https://github.com/fuyunpeng/ZipVaneL10n.git", from: "0.1.0")
+        .package(url: "https://github.com/Fyp111/ZipVaneL10n.git", from: "0.1.0")
     ],
     targets: [
         // Vendored UnRAR (freeware license, see unrar/license.txt). Built in

@@ -11,7 +11,7 @@ ZipVane 的归档引擎与文件类型基础包。提供压缩、解压、加密
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/fuyunpeng/ZipVaneCore.git", from: "0.1.0")
+    .package(url: "https://github.com/Fyp111/ZipVaneCore.git", from: "0.1.0")
 ]
 ```
 
