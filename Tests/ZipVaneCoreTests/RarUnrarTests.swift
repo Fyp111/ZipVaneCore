@@ -10,12 +10,7 @@ import XCTest
 final class RarUnrarTests: XCTestCase {
 
     private var corpus: URL {
-        URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()   // ZipVaneCoreTests
-            .deletingLastPathComponent()   // Tests
-            .deletingLastPathComponent()   // ZipVaneCore
-            .deletingLastPathComponent()   // repository root
-            .appendingPathComponent("TestArchives", isDirectory: true)
+        Bundle.module.url(forResource: "TestArchives", withExtension: nil)!
     }
 
     private func archive(_ relative: String) -> URL {

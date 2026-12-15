@@ -51,8 +51,7 @@ let package = Package(
                 .define("_FILE_OFFSET_BITS", to: "64"),
                 .define("_LARGEFILE_SOURCE"),
                 .define("RAR_SMP"),
-                .headerSearchPath("unrar"),
-                .unsafeFlags(["-std=c++17", "-Wno-everything"])
+                .headerSearchPath("unrar")
             ]
         ),
         .target(
@@ -89,7 +88,11 @@ let package = Package(
         .testTarget(
             name: "ZipVaneCoreTests",
             dependencies: ["ZipVaneCore"],
-            resources: [.copy("Resources/earth.jpg")],
+            resources: [
+                .copy("Resources/earth.jpg"),
+                .copy("Resources/解压缩示例.zip"),
+                .copy("TestArchives")
+            ],
             swiftSettings: [.swiftLanguageMode(.v5)]
         )
     ],

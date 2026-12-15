@@ -6,10 +6,7 @@ import XCTest
 /// previewing). Every export must produce a complete file, never 0 bytes.
 final class ExportRaceTests: XCTestCase {
     private func makeDemoCopy() throws -> URL {
-        let root = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-        let source = root.appendingPathComponent("ZipVane/Resources/解压缩示例.zip")
+        let source = Bundle.module.url(forResource: "解压缩示例", withExtension: "zip")!
         let copy = FileManager.default.temporaryDirectory
             .appendingPathComponent("race-\(UUID().uuidString).zip")
         try FileManager.default.copyItem(at: source, to: copy)

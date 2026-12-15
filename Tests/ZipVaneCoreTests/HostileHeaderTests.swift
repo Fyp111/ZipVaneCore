@@ -11,12 +11,7 @@ import XCTest
 final class HostileHeaderTests: XCTestCase {
 
     private var corpus: URL {
-        URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()   // ZipVaneCoreTests
-            .deletingLastPathComponent()   // Tests
-            .deletingLastPathComponent()   // ZipVaneCore
-            .deletingLastPathComponent()   // repo root
-            .appendingPathComponent("TestArchives")
+        Bundle.module.url(forResource: "TestArchives", withExtension: nil)!
     }
 
     private func sample(_ name: String) -> URL {

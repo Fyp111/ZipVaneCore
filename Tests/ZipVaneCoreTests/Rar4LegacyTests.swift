@@ -9,12 +9,7 @@ import XCTest
 final class Rar4LegacyTests: XCTestCase {
 
     private var corpus: URL {
-        URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("TestArchives", isDirectory: true)
+        Bundle.module.url(forResource: "TestArchives", withExtension: nil)!
     }
 
     private func archive(_ relative: String) -> URL {
